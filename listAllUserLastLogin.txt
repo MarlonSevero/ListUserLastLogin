@@ -1,0 +1,9 @@
+Get-WmiObject -Class Win32_UserAccount | 
+Where-Object {$_.LocalAccount -eq $true} |
+ForEach-Object {
+    Write-Output "-----------------------------"
+    Write-Output "Nome: $($_.Name)"
+    Write-Output "Ativa: $($_.Disabled -eq $false)"
+    Write-Output "Último login: $([Management.ManagementDateTimeConverter]::ToDateTime($_.LastLogon))"
+    Write-Output "Senha expira: $($_.PasswordExpires)"
+}
